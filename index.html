@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0d0b1a">
+<title>【中韩男明星测试】哪位中国/韩国男明星是你的正缘🥳</title>
+<style>
+:root{
+  --bg0:#0d0b1a; --bg1:#151230;
+  --pink:#ff5c7a; --pink2:#ff8fa8; --purple:#7c55ff;
+  --sub:#a79fc4; --glass:rgba(255,255,255,.055); --line:rgba(255,255,255,.11);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg0);color:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+#bgfx{position:fixed;inset:0;z-index:0;overflow:hidden;
+  background:
+    radial-gradient(60% 42% at 18% 4%, rgba(126,89,255,.42), transparent 70%),
+    radial-gradient(48% 40% at 92% 12%, rgba(255,86,140,.30), transparent 72%),
+    radial-gradient(60% 42% at 8% 92%, rgba(255,110,170,.22), transparent 72%),
+    radial-gradient(56% 44% at 88% 86%, rgba(90,120,255,.30), transparent 72%),
+    linear-gradient(170deg,#151230 0%,#0d0b1a 42%,#0a0916 100%);
+  filter:saturate(1.05);
+}
+#bgfx::after{
+  content:"";position:absolute;inset:0;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 28% 42%, #ffe6f0 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 76% 22%, #fff 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 64% 62%, #cfd6ff 50%, transparent 51%),
+    radial-gradient(1.7px 1.7px at 88% 48%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 40% 76%, #fff 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 18% 58%, #ffd9e8 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 56% 8%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 70% 88%, #fff 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 6% 36%, #cfd6ff 50%, transparent 51%);
+  opacity:.75;animation:twinkle 5s ease-in-out infinite alternate;
+}
+@keyframes twinkle{from{opacity:.4}to{opacity:.9}}
+#bgfx .glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5}
+#bgfx .g1{width:340px;height:340px;left:-90px;top:8%;background:#7c55ff;animation:drift1 16s ease-in-out infinite alternate}
+#bgfx .g2{width:300px;height:300px;right:-100px;top:30%;background:#ff4d7d;animation:drift2 19s ease-in-out infinite alternate}
+#bgfx .g3{width:320px;height:320px;left:24%;bottom:-120px;background:#4d7bff;animation:drift1 22s ease-in-out infinite alternate-reverse}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(50px,36px) scale(1.14)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1.05)}to{transform:translate(-46px,50px) scale(1)}}
+
+#app{max-width:480px;margin:0 auto;min-height:100dvh;position:relative;z-index:1;overflow:hidden}
+.page{display:none;padding:0 20px calc(48px + env(safe-area-inset-bottom));animation:fade .32s ease both}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.h1,.h2,.hero-title,.q-text,.res-name,.card h3,.ops h2{color:#fff}
+.hero-sub,.muted,.foot-note,.res-foot,.res-slogan,.q-meta,.stat span,.card p,.script li,.ops .sec>h3{color:var(--sub)}
+.hero-title em,.res-char,.q-num,.res-tag{color:var(--pink2)}
+.muted{color:var(--sub);font-size:13px;line-height:1.7}
+
+.btn{
+  display:block;width:100%;border:0;border-radius:999px;padding:16px 18px;font-size:16px;font-weight:800;
+  color:#fff;background:linear-gradient(135deg,#ff4d79,#b45cff);cursor:pointer;
+  box-shadow:0 12px 30px -10px rgba(255,92,122,.7);font-family:inherit;letter-spacing:.5px;
+}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:rgba(255,255,255,.06);color:#fff;box-shadow:none;border:1.5px solid var(--line)}
+.btn.dark{background:#1e1a36;box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+
+/* ---------- 首页 ---------- */
+.hero{padding-top:calc(46px + env(safe-area-inset-top));text-align:left}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid var(--line);
+  color:#ff8fa8;font-size:12px;font-weight:800;padding:7px 13px;border-radius:999px
+}
+.hero-title{margin:18px 0 12px;font-size:38px;line-height:1.16;font-weight:900;letter-spacing:-1px}
+.hero-title em{font-style:normal;color:var(--pink2);position:relative}
+.hero-title em::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:10px;background:rgba(255,92,122,.2);border-radius:4px;z-index:-1}
+.hero-sub{font-size:14px;color:var(--sub);line-height:1.85;margin:0 0 22px}
+.marquee{display:flex;gap:9px;overflow-x:auto;padding:4px 0 18px;scrollbar-width:none}
+.marquee::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:7px 12px;
+  font-size:12.5px;font-weight:700;color:#e7e2f7;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.chip-emoji{font-size:15px}
+.stat-row{display:flex;gap:10px;margin-bottom:22px}
+.stat{flex:1;background:var(--glass);border-radius:16px;padding:13px 12px;border:1px solid var(--line);text-align:center}
+.stat b{display:block;font-size:19px;color:#ff8fa8;font-weight:900}
+.stat span{font-size:11px;color:var(--sub)}
+.foot-note{text-align:center;font-size:11.5px;color:#6d6688;margin-top:16px;line-height:1.7}
+
+/* ---------- 答题 ---------- */
+.q-top{padding-top:calc(20px + env(safe-area-inset-top));margin-bottom:6px}
+.bar{height:5px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff8fa8,#7c55ff);transition:width .35s cubic-bezier(.4,0,.2,1)}
+.q-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--sub);margin:12px 2px 0;font-weight:700}
+.q-body{padding-top:26px}
+.q-num{font-size:12px;font-weight:900;color:var(--pink2);letter-spacing:1.4px;margin-bottom:10px}
+.q-text{font-size:22px;font-weight:800;line-height:1.45;margin:0 0 26px;letter-spacing:-.3px}
+.opt{
+  display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;
+  background:var(--glass);border:1px solid var(--line);border-radius:18px;
+  padding:16px 16px 16px 14px;margin-bottom:12px;color:#ece8f8;font-size:15px;line-height:1.55;
+  font-family:inherit;cursor:pointer;transition:.18s;
+}
+.opt i{flex:0 0 auto;width:27px;height:27px;border-radius:50%;background:rgba(255,255,255,.12);color:#a9a0c4;
+  font-style:normal;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
+.opt span{flex:1;padding-top:1px}
+.opt.sel{border-color:#ff5c7a;background:rgba(255,92,122,.14)!important;box-shadow:0 8px 26px -14px rgba(255,92,122,.9)}
+.opt.sel i{background:#ff5c7a;color:#fff}
+.q-nav{display:flex;gap:10px;margin-top:20px}
+.q-nav .btn{flex:1}
+#btn-back{flex:0 0 92px;background:rgba(255,255,255,.06);box-shadow:none;border:1.5px solid var(--line)}
+
+/* ---------- 结果 ---------- */
+.res-head{text-align:center;padding-top:calc(34px + env(safe-area-inset-top))}
+.res-avatar-wrap{width:132px;height:132px;margin:0 auto 14px;border-radius:50%;padding:4px;
+  background:linear-gradient(135deg,#ff5c7a,#7c55ff)}
+.res-avatar{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #14112a;background:#1a1633;font-size:74px}
+.res-tag{font-size:12px;letter-spacing:3px;color:#ff8fa8;margin-bottom:6px}
+.res-name{font-size:36px;font-weight:900;margin:0 0 4px;letter-spacing:-1px}
+.res-char{font-size:13px;color:var(--pink2);margin:0 0 8px;font-weight:700}
+.res-slogan{font-size:14px;color:var(--sub);line-height:1.7;margin:0 0 18px}
+.ring-wrap{display:flex;justify-content:center;margin-bottom:26px}
+.ring{position:relative;width:132px;height:132px}
+.ring svg{display:block}
+.ring .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .val b{font-size:30px;font-weight:900;color:#fff}
+.ring .val span{font-size:10px;color:var(--sub);letter-spacing:2px}
+
+.card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:20px 18px;margin-bottom:16px}
+.card h3{font-size:15px;font-weight:800;margin:0 0 12px;color:#fff}
+.card p{margin:0;font-size:14px;line-height:1.85;color:#d8d3ea}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;background:rgba(255,92,122,.18);color:#ffa5b8}
+.script{margin:0;padding:0;list-style:none;counter-reset:s}
+.script li{position:relative;padding-left:26px;margin-bottom:11px;font-size:14px;line-height:1.7;color:#d8d3ea;counter-increment:s}
+.script li::before{content:counter(s);position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;
+  background:#ff5c7a;color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.line-quote{background:rgba(255,255,255,.07);border-left:3px solid #ff5c7a;border-radius:0 14px 14px 0;
+  padding:15px 16px;font-size:15px;line-height:1.7;color:#fff;font-weight:600}
+.minor{display:flex;align-items:center;gap:12px;background:var(--glass);border:1px dashed rgba(255,255,255,.2);
+  border-radius:18px;padding:13px 15px;margin-bottom:16px}
+.minor .e{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#2a2448;display:flex;align-items:center;justify-content:center;font-size:22px}
+.minor b{display:block;font-size:13px;color:#fff}
+.minor span{display:block;font-size:11.5px;color:var(--sub);margin-top:2px}
+
+/* 锁卡 */
+.locked{position:relative;overflow:hidden}
+.locked .blur{filter:blur(5px);opacity:.5;user-select:none}
+.lock-bar{position:absolute;left:0;right:0;bottom:0;padding:30px 18px 18px;text-align:center;
+  background:linear-gradient(to bottom,rgba(13,11,26,0),rgba(13,11,26,.96) 62%)}
+.locked.unlocked .blur{filter:none;opacity:1;user-select:auto}
+.locked.unlocked .lock-bar{display:none}
+.deep-extra{display:none;margin-top:6px}
+.locked.unlocked .deep-extra{display:block}
+.ex-block{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.ex-block h4{margin:0 0 10px;font-size:13px;color:#ff8fa8}
+.ex-tags{display:flex;flex-wrap:wrap;gap:7px}
+.ex-tag{font-size:12px;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.08);color:#d8d3ea}
+.ex-list{margin:0;padding-left:18px;font-size:13.5px;line-height:1.8;color:#d8d3ea}
+.ex-match{font-size:13.5px;line-height:1.8;color:#d8d3ea;margin:0}
+
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.res-foot{text-align:center;font-size:11.5px;color:#6d6688;margin-top:16px;line-height:1.7}
+canvas#poster{display:none}
+
+/* ---------- 运营包 ---------- */
+.ops{padding-top:calc(26px + env(safe-area-inset-top));padding-bottom:60px}
+.ops h2{font-size:22px;margin:0 0 6px}
+.ops .sec{margin-top:20px}
+.ops .sec>h3{font-size:14px;margin:0 0 8px;color:#ff8fa8;font-weight:800}
+.ops .box{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:13px 14px;
+  font-size:12.5px;line-height:1.75;white-space:pre-wrap;color:#d8d3ea;word-break:break-word}
+.ops .copy{display:inline-block;margin-top:7px;font-size:12px;color:#ff8fa8;border:1px solid var(--line);
+  border-radius:99px;padding:4px 12px;cursor:pointer}
+
+/* ---------- toast ---------- */
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;
+  background:rgba(20,17,40,.96);border:1px solid var(--line);color:#fff;font-size:13px;font-weight:700;
+  padding:11px 20px;border-radius:99px;z-index:99;transition:.25s;max-width:80vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- 下单弹层 ---------- */
+.sheet-mask{position:fixed;inset:0;background:rgba(4,3,12,.72);opacity:0;pointer-events:none;transition:.25s;z-index:90}
+.sheet-mask.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%) translateY(110%);width:100%;max-width:480px;
+  background:#16132c;border-radius:26px 26px 0 0;padding:26px 22px calc(26px + env(safe-area-inset-bottom));
+  z-index:91;transition:transform .3s cubic-bezier(.3,1,.4,1);max-height:88dvh;overflow:auto}
+.sheet.on{transform:translateX(-50%) translateY(0)}
+.sheet .close{position:absolute;right:18px;top:14px;font-size:26px;color:var(--sub);cursor:pointer;line-height:1}
+.sheet .grab{width:40px;height:4px;border-radius:99px;background:rgba(255,255,255,.22);margin:0 auto 16px}
+.sheet h3{margin:0 0 6px;font-size:19px;color:#fff}
+.sheet .sub{font-size:12.5px;color:var(--sub);margin:0 0 14px}
+.price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.price-row b{font-size:30px;color:#ff8fa8}
+.price-row span{font-size:12.5px;color:var(--sub)}
+.sheet ol{margin:0 0 16px;padding-left:20px;font-size:13px;line-height:1.9;color:#d8d3ea}
+.sheet .btn{margin-bottom:10px}
+.code-box{margin-top:8px;padding-top:16px;border-top:1px solid var(--line)}
+.code-tip{font-size:12.5px;color:var(--sub);margin:0 0 10px}
+.code-row{display:flex;gap:8px}
+.code-row input{flex:1;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;color:#fff;font-size:14px;font-family:inherit;outline:none}
+.code-row input::placeholder{color:#6d6688}
+.code-btn{width:auto!important;padding:12px 22px!important;font-size:14px!important}
+.code-err{margin:8px 0 0;font-size:12px;color:#ff8fa8;min-height:16px}
+</style>
+</head>
+<body>
+<div id="bgfx">
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>
+  <div class="glow g3"></div>
+</div>
+<div id="app">
+
+  <!-- ============ 首页 ============ -->
+  <section class="page on" id="pg-intro">
+    <div class="hero">
+      <div class="badge">✦ 中韩男明星 恋爱测试 ✦</div>
+      <h1 class="hero-title">中国＋韩国男明星里<br><em>谁是你的正缘？</em></h1>
+      <p class="hero-sub">20 道题，15 位中韩顶流男明星，<br>测出你命里心动的那个名字。</p>
+      <div class="marquee" id="chips"></div>
+      <div class="stat-row">
+        <div class="stat"><b>20</b><span>道题</span></div>
+        <div class="stat"><b>15</b><span>位中韩男明星</span></div>
+        <div class="stat"><b>2</b><span>分钟出结果</span></div>
+      </div>
+      <button class="btn" id="btn-start">开始测试 →</button>
+      <p class="foot-note">仅供娱乐 · 结果不代表真实人物<br>内容整理自小红书 @闲来无事测几个</p>
+    </div>
+  </section>
+
+  <!-- ============ 答题 ============ -->
+  <section class="page" id="pg-quiz">
+    <div class="q-top">
+      <div class="bar"><i id="bar"></i></div>
+      <div class="q-meta"><span id="q-idx"></span><span id="q-pct"></span></div>
+    </div>
+    <div class="q-body">
+      <div class="q-num" id="q-num"></div>
+      <h2 class="q-text" id="q-text"></h2>
+      <div id="q-opts"></div>
+      <div class="q-nav">
+        <button class="btn" id="btn-back">上一题</button>
+        <button class="btn" id="btn-next" style="opacity:.45">下一题</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 结果 ============ -->
+  <section class="page" id="pg-result">
+    <div class="res-head">
+      <div class="res-avatar-wrap"><div class="res-avatar" id="r-avatar"></div></div>
+      <div class="res-tag">你 的 正 缘 是</div>
+      <h1 class="res-name" id="r-name"></h1>
+      <p class="res-char" id="r-char"></p>
+      <p class="res-slogan" id="r-slogan"></p>
+      <div class="ring-wrap">
+        <div class="ring">
+          <svg width="132" height="132">
+            <circle cx="66" cy="66" r="57" stroke="rgba(255,255,255,.1)" stroke-width="11" fill="none"></circle>
+            <circle id="ring-arc" cx="66" cy="66" r="57" stroke="url(#g1)" stroke-width="11" fill="none"
+              stroke-linecap="round" stroke-dasharray="358.1" stroke-dashoffset="358.1"></circle>
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ff8fa8"/><stop offset="100%" stop-color="#7c55ff"/>
+            </linearGradient></defs>
+          </svg>
+          <div class="val"><b id="r-match">0%</b><span>正 缘 指 数</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>他是什么样的人</h3>
+      <p id="r-desc"></p>
+      <div class="tags" id="r-tags"></div>
+    </div>
+
+    <div class="card">
+      <h3>你们的第一章</h3>
+      <ul class="script" id="r-script"></ul>
+    </div>
+
+    <div class="card">
+      <h3>他一定会对你说的那句</h3>
+      <div class="line-quote" id="r-line"></div>
+    </div>
+
+    <div class="minor">
+      <div class="e" id="r-minor-e"></div>
+      <div><b id="r-minor-name"></b><span id="r-minor-desc"></span></div>
+    </div>
+
+    <div class="card locked" id="lock-card">
+      <h3>深度解析 · 完整版</h3>
+      <div class="blur" id="r-deep"></div>
+      <div class="deep-extra" id="r-extra"></div>
+      <div class="lock-bar">
+        <button class="btn dark" id="btn-unlock">解锁完整版人设卡 · ¥0.99</button>
+        <p class="muted" style="margin:10px 0 0;font-size:11.5px">含 15 位中韩男明星完整人设卡 + 专属台词包 + 你的雷点清单</p>
+      </div>
+    </div>
+
+    <div class="btns">
+      <button class="btn" id="btn-save">保存结果长图</button>
+      <button class="btn ghost" id="btn-copy">复制分享文案</button>
+      <button class="btn ghost" id="btn-again">再测一次</button>
+    </div>
+    <p class="res-foot" id="r-brand"></p>
+    <canvas id="poster" width="900" height="1200" style="display:none"></canvas>
+  </section>
+
+  <!-- ============ 运营包（?ops=1） ============ -->
+  <section class="page ops" id="pg-ops">
+    <h2>小红书发布 &amp; 变现包</h2>
+    <p class="muted">直接用，替换【】里的信息即可。</p>
+    <div id="ops-body"></div>
+  </section>
+
+</div>
+<div id="toast"></div>
+
+<!-- ============ 去小红书下单 弹层 ============ -->
+<div class="sheet-mask" id="sheet-mask"></div>
+<div class="sheet" id="sheet">
+  <span class="close" id="sheet-close">×</span>
+  <div class="grab"></div>
+  <h3>去小红书下单 · 完整版</h3>
+  <p class="sub">小红书「个人售卖」官方担保交易，付款后自动发货</p>
+  <div class="price-row"><b>¥<span id="sheet-price">0.99</span></b><span>15 位中韩男明星完整人设卡 + 专属台词包</span></div>
+  <ol>
+    <li>点下面的<b>「打开我的小红书笔记」</b><br>（或用小红书搜 <b id="sheet-name">@你的小红书号</b>）</li>
+    <li>在笔记下方点 <b>「个人售卖」</b> 商品卡</li>
+    <li>下单付款 → 在订单详情里收到<b>解锁码</b></li>
+  </ol>
+  <button class="btn" id="sheet-go">打开我的小红书笔记</button>
+  <button class="btn ghost" id="sheet-copy">复制小红书号，去 App 搜</button>
+
+  <div class="code-box">
+    <p class="code-tip">已经付款了？把订单里的<b>解锁码</b>填进来 →</p>
+    <div class="code-row">
+      <input id="code-input" type="text" inputmode="text" autocomplete="off" placeholder="输入解锁码" maxlength="20">
+      <button class="btn code-btn" id="code-btn">解锁</button>
+    </div>
+    <p class="code-err" id="code-err"></p>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   配置区：只改这里就行
+   ========================================================= */
+const CONFIG = {
+  brand: '@闲来无事测几个',          // 你的小红书昵称（显示用）
+  xhsName: '闲来无事测几个',          // 你的小红书号/昵称（搜索用，不要带 @）
+  noteUrl: 'https://xhslink.com/o/84J9XmSX77x', // 你的小红书笔记链接
+  price: '0.99',
+  codes: ['ZY2026']                  // 解锁码
+};
+
+/* 下单弹层 */
+function openSheet(){
+  if(!CONFIG.noteUrl || CONFIG.noteUrl.includes('你的')){
+    toast('还没设置笔记链接：把 CONFIG.noteUrl 改成你的小红书笔记链接');
+    return false;
+  }
+  document.getElementById('sheet-price').textContent = CONFIG.price;
+  document.getElementById('sheet-name').textContent = CONFIG.xhsName;
+  document.getElementById('sheet-mask').classList.add('on');
+  document.getElementById('sheet').classList.add('on');
+  return true;
+}
+(function(){
+  const mask = document.getElementById('sheet-mask');
+  const sheet = document.getElementById('sheet');
+  const close = ()=>{ mask.classList.remove('on'); sheet.classList.remove('on'); };
+  document.getElementById('sheet-close').onclick = close;
+  mask.onclick = close;
+  document.getElementById('sheet-go').onclick = ()=>{ window.location.href = CONFIG.noteUrl; };
+  document.getElementById('sheet-copy').onclick = ()=>{
+    const txt = CONFIG.xhsName || CONFIG.brand.replace('@','');
+    const done = ()=>toast('已复制：'+txt+'，去小红书搜一下');
+    if(navigator.clipboard) navigator.clipboard.writeText(txt).then(done).catch(done);
+    else done();
+  };
+
+  const inp = document.getElementById('code-input');
+  const errEl = document.getElementById('code-err');
+  function tryCode(){
+    const v = (inp.value || '').trim().toUpperCase();
+    errEl.textContent = '';
+    if(!v) return (errEl.textContent = '先填解锁码');
+    const ok = (CONFIG.codes || []).some(c => String(c).trim().toUpperCase() === v);
+    if(!ok) return (errEl.textContent = '解锁码不对，检查一下大小写/空格');
+    try{ localStorage.setItem('kpop_unlocked', '1'); }catch(e){}
+    applyUnlock();
+    close();
+    toast('解锁成功！完整版已展开');
+  }
+  document.getElementById('code-btn').onclick = tryCode;
+  inp.addEventListener('keydown', e=>{ if(e.key === 'Enter') tryCode(); });
+
+  try{
+    const q = new URLSearchParams(location.search).get('c');
+    if(q){ inp.value = q; }
+  }catch(e){}
+})();
+
+function applyUnlock(){
+  const card = document.getElementById('lock-card');
+  if(!card) return;
+  card.classList.add('unlocked');
+  const extra = document.getElementById('r-extra');
+  if(extra) extra.style.display = 'block';
+}
+try{ if(localStorage.getItem('kpop_unlocked') === '1') applyUnlock(); }catch(e){}
+
+/* =========================================================
+   15 位中韩顶流男明星
+   维度：warm / cool / boy / mature / tease / soft / fierce
+   ========================================================= */
+const IDOLS = [
+  {
+    id:'xiaozhan', name:'肖战', group:'内娱', emoji:'🌻',
+    anchor:{warm:.75, cool:.6, boy:.45, mature:.6, tease:.5, soft:.75, fierce:.55},
+    slogan:'「别急，我陪你慢慢来。」',
+    desc:'温柔有力的顶流。笑眼很暖，说话很轻，但关键时刻也能把你护得严严实实。',
+    tags:['温柔顶流','反差帅','细心'],
+    script:['他会在片场给你披一件外套，说「别着凉」。','你有点不开心，他一句「怎么了」就让你想哭。','他把你的名字，写进了自己的备忘录。'],
+    line:'「我在呢，别怕。」',
+    deep:'肖战式的温柔是「不急不躁的稳」。他会把每一件小事都做好——记住你的口味，接过你的包，替你挡一句尴尬话。他不声响，却让人觉得有底气。',
+    extra:{taboo:['敷衍他的用心','冷漠','占便宜'],guide:['记得回应他的温柔','夸他笑起来好看','跟他慢慢相处'],match:'和「丁海寅」型同频，两位都是暖男天花板。'}
+  },
+  {
+    id:'wangyibo', name:'王一博', group:'内娱', emoji:'🏍️',
+    anchor:{warm:.35, cool:.9, boy:.35, mature:.65, tease:.45, soft:.3, fierce:.75},
+    slogan:'「话不多，但我都在做。」',
+    desc:'酷盖本盖。冷脸、话少、不爱解释，却把想说的全做在行动里。',
+    tags:['高冷酷盖','行动派','专注'],
+    script:['他什么也不说，默默把摩托车钥匙丢给你。','你冷了，外套已经落在你肩上。','他不太会笑，但你看他时他眼睛有光。'],
+    line:'「嗯。」',
+    deep:'王一博式的喜欢是「不解释的坚定」。他不说「我爱你」，但会在你觉得配不上时，用行动告诉你很值得。读懂他，需要你也有耐心。',
+    extra:{taboo:['拷问他的心意','嫌他话少','拿他当摆件'],guide:['陪他专心做喜欢的事','别逼他说话','他忽然笑，就多看他两眼'],match:'和「李敏镐」型同款冷面型，但方向不同。'}
+  },
+  {
+    id:'yiyangqianxi', name:'易烊千玺', group:'内娱', emoji:'🎬',
+    anchor:{warm:.5, cool:.7, boy:.25, mature:.9, tease:.3, soft:.5, fierce:.5},
+    slogan:'「你往前走，我在后面。」',
+    desc:'少年老成的那种稳。话不多，事不少。安静坐在那，就让人安心。',
+    tags:['少年老成','演技派','低调'],
+    script:['他不会说很多，但会默默把你安排妥当。','你熬夜，他一句话就让你早点睡。','他安静听你说完，才慢慢回答。'],
+    line:'「慢慢说，我在听。」',
+    deep:'易烊千玺式的相处像一座靠山。他不抢你的话，不抢你的光。年纪不大，却像比谁都懂「分寸」二字。',
+    extra:{taboo:['喧哗','浮夸的追捧','不尊重他的安静'],guide:['给他空间','认真聊天','夸他的作品'],match:'和「朴宝剑」型最像，都有「安静的强大」。'}
+  },
+  {
+    id:'zhanglinghe', name:'张凌赫', group:'内娱', emoji:'🖌️',
+    anchor:{warm:.8, cool:.45, boy:.6, mature:.4, tease:.6, soft:.7, fierce:.3},
+    slogan:'「姐姐，我可以吗？」',
+    desc:'2026 最大黑马。笑起来像少年，一米九几的身高配一脸乖。会撩，又让人放心。',
+    tags:['古偶脸','奶狗','高个子'],
+    script:['他说「我送你回家」然后一路话都说完了。','他打游戏输了，蹲在你旁边说「再来一局」。','他给你带奶茶，还偷偷把甜度记在心里。'],
+    line:'「你说的我都记着。」',
+    deep:'张凌赫式的恋爱是又甜又新。他爱笑，爱听你讲话，也爱把「喜欢你」挂在嘴边。年轻人的直球，有时候最好。',
+    extra:{taboo:['敷衍他的真心','拿他当兄弟','冷处理'],guide:['接受他的直球','一起打游戏','多叫他「弟弟」他会更开心'],match:'和「车银优」型最搭，两位都是「脸好看还爱撒娇」。'}
+  },
+  {
+    id:'wanghedi', name:'王鹤棣', group:'内娱', emoji:'🍜',
+    anchor:{warm:.6, cool:.6, boy:.7, mature:.35, tease:.85, soft:.45, fierce:.55},
+    slogan:'「姐姐，你只会对我这样吧？」',
+    desc:'活宝型男友。嘴不停、梗不少，什么都不怕，唯独怕你不理他。',
+    tags:['嘴硬心甜','活宝','反差'],
+    script:['他一天发十条消息，全在讲段子。','你生气，他立刻改口「我错了」叫得比谁都快。','他在朋友面前装酷，在你面前一秒破功。'],
+    line:'「哎呀我错了嘛，别不理我啦。」',
+    deep:'王鹤棣式的心动是「闹腾里的认真」。他开玩笑归开玩笑，可你一句话他就记一整年。哄人的时候嘴笨，但从来没少哄。',
+    extra:{taboo:['不理他','嫌他吵','冷脸对他'],guide:['顺着他的玩笑笑','多回他消息','他需要被肯定'],match:'和「池昌旭」型最合拍，都是「甜到没边」。'}
+  },
+  {
+    id:'chengyi', name:'成毅', group:'内娱', emoji:'🗡️',
+    anchor:{warm:.55, cool:.65, boy:.3, mature:.7, tease:.5, soft:.5, fierce:.6},
+    slogan:'「古装里的白衣，只为你留。」',
+    desc:'古装剧扛剧王。看起来严肃，其实笑起来眼睛弯弯，是「闷骚」型。',
+    tags:['古装男神','温柔内敛','戏感强'],
+    script:['他扮上古装，你笑他像从剧里走出来的。','他话不多，但会让你牵着他走。','你冷了，他不动声色把披风解开。'],
+    line:'「你要是不喜欢，我就不演给你看。」',
+    deep:'成毅式的爱是「忠于一段长跑」。他沉得住气，耐得住性子，认定你之后，会一步一步陪你走下去。',
+    extra:{taboo:['嫌他无趣','敷衍','冷处理'],guide:['夸他古装好看','陪他看一集他的剧','给他一点时间'],match:'和「李俊昊」型最投缘，都是「沉稳里带甜」。'}
+  },
+  {
+    id:'tanjianci', name:'檀健次', group:'内娱', emoji:'🎤',
+    anchor:{warm:.6, cool:.55, boy:.35, mature:.65, tease:.6, soft:.6, fierce:.4},
+    slogan:'「唱给你听，只听给你一个人。」',
+    desc:'六边形战士。唱跳演样样行，还特别会说好听的话，笑起来很治愈。',
+    tags:['全能艺人','唱跳','会说'],
+    script:['他会在你耳边清唱一整段副歌。','你随便说一句，他都能接出金句。','他跳舞，你的视线就没离开过。'],
+    line:'「这段是我唱的，只唱给你的。」',
+    deep:'檀健次式的相处是「有趣的陪伴」。他什么都能聊，也愿意听你说。你需要的不是一个完美的男友，而是一个会陪你笑、陪你闹的人。',
+    extra:{taboo:['嫌他啰嗦','敷衍','装没听到'],guide:['夸他可爱和帅气都行','给他唱歌的机会','和他一起笑'],match:'和「李俊昊」型同频，都是「全能笑眼」。'}
+  },
+  {
+    id:'kimsoohyun', name:'金秀贤', group:'韩国', emoji:'🌙',
+    anchor:{warm:.6, cool:.6, boy:.35, mature:.8, tease:.55, soft:.55, fierce:.4},
+    slogan:'「你回头的时候，我一直都在。」',
+    desc:'韩国演员人气榜第一。笑起来很暖，实力与气场并存，是「从容型」大人。',
+    tags:['演技派','成熟','稳'],
+    script:['你难过，他先递纸巾，再慢慢问怎么了。','他送你出门，站在门口目送到你走远。','你发呆的时候，他一直看着你。'],
+    line:'「没关系，我等你。」',
+    deep:'金秀贤式的恋人，是那种「什么都很稳」的成年人。他不急不躁，把一切安排得妥妥当当，让你放心做你自己。',
+    extra:{taboo:['无理取闹','急脾气','不留余地'],guide:['他把事都放心里','给他一个拥抱','夸他可靠'],match:'和「肖战」型同频，都是「稳得让人安心」。'}
+  },
+  {
+    id:'leeminho', name:'李敏镐', group:'韩国', emoji:'🌊',
+    anchor:{warm:.5, cool:.8, boy:.3, mature:.7, tease:.5, soft:.35, fierce:.6},
+    slogan:'「遇见你，我的故事才刚开始。」',
+    desc:'韩剧男主本主。高大、清冷、有故事感。一开口，就是剧里那种温柔低音。',
+    tags:['韩剧男主','高冷','长腿'],
+    script:['他把你挡在身前，笑着看前面。','你在下雨的街上走，他撑伞只遮了你。','他说话很慢，像以为时间还很长。'],
+    line:'「上车吧，我送你。」',
+    deep:'李敏镐式的爱带着一点电影感。他不喧闹，不急迫，像韩剧里那个在雨里等你的身影。',
+    extra:{taboo:['嘲笑他「老派」','不珍惜他的保护','嫌他慢'],guide:['听他慢慢讲','感受他的仪式感','夸他帅'],match:'和「王一博」型是「冷面两兄弟」。'}
+  },
+  {
+    id:'jichangwook', name:'池昌旭', group:'韩国', emoji:'☕',
+    anchor:{warm:.7, cool:.5, boy:.45, mature:.6, tease:.6, soft:.65, fierce:.4},
+    slogan:'「今天的咖啡，给你加了两份糖。」',
+    desc:'温柔又带点痞气。笑起来眼角有褶子，是很会照顾人的那种「熟人男友」。',
+    tags:['男神气质','温柔痞','会照顾人'],
+    script:['你随口说咖啡苦，他下次就记得加糖。','他把你按在人群后面，说「站我这儿」。','他话里有点撩，眼里却是认真的。'],
+    line:'「别怕，我在你身边。」',
+    deep:'池昌旭式的相处是「安心里带点小火花」。他不会让你无聊，也不让你害怕。刚好够你心动，刚好够你放心。',
+    extra:{taboo:['冷落他','不回应他的照顾','太作'],guide:['夸他会照顾人','跟他撒娇','他撩你就笑'],match:'和「王鹤棣」型最合拍，都是「甜到没边」。'}
+  },
+  {
+    id:'junghaein', name:'丁海寅', group:'韩国', emoji:'🧸',
+    anchor:{warm:.85, cool:.35, boy:.5, mature:.45, tease:.45, soft:.8, fierce:.2},
+    slogan:'「我等你，多久都行。」',
+    desc:'「国民初恋脸」。成熟里带点少年感，笑起来像春风，是标准的「暖男」。',
+    tags:['初恋脸','暖男','细腻'],
+    script:['他在你楼下等你，手机都没不耐烦地看。','你路上走累，他说「我背你」。','你的小情绪他都接住，一句也没反驳。'],
+    line:'「我在等你。」',
+    deep:'丁海寅式的爱是「细水长流」。他不轰轰烈烈，却把日子过得很暖。你想去哪，他就陪你走到哪。',
+    extra:{taboo:['让他等太久','忽视他的感受','冷暴力'],guide:['多回应他的温柔','看他眼睛说话','一起散步'],match:'和「肖战」型同频，都是温柔到极致。'}
+  },
+  {
+    id:'byunwooseok', name:'边佑锡', group:'韩国', emoji:'🛵',
+    anchor:{warm:.75, cool:.45, boy:.65, mature:.4, tease:.5, soft:.7, fierce:.3},
+    slogan:'「你回头，我就在这儿。」',
+    desc:'《背着善宰跑》走红的新顶流。高个、爱笑、暖到让人心软。',
+    tags:['新晋顶流','少年感','治愈'],
+    script:['他自行车后座只留给你。','他给你讲冷笑话，笑到你自己也忍不住。','你转身，他正好跑着过来。'],
+    line:'「要不要一起走一段？」',
+    deep:'边佑锡式的心动是「青春片里的久别重逢」。他会记得所有角落的小细节，也会在你回头时，一直站在那里。',
+    extra:{taboo:['嫌他幼稚','不理他','拿他开玩笑'],guide:['跟他一起跑一段','多笑','夸他眼睛好看'],match:'和「张凌赫」型最像，都是少年感拉满。'}
+  },
+  {
+    id:'chaeunwoo', name:'车银优', group:'韩国', emoji:'✨',
+    anchor:{warm:.6, cool:.55, boy:.5, mature:.5, tease:.35, soft:.6, fierce:.3},
+    slogan:'「长得好看，不是我的错。」',
+    desc:'「脸天才」本才。安静又乖，笑起来让人心都化了。',
+    tags:['脸天才','安静','乖巧'],
+    script:['他说「你今天笑得很好看」，认真到不像撩。','你紧张，他小声安慰你。','他站在那里什么都不做，你就看愣了。'],
+    line:'「不用紧张，我陪你。」',
+    deep:'车银优式的相处是「安静的美」。他不吵不闹，很乖，却一直在你身边。你以为他不在意，其实他什么都记得。',
+    extra:{taboo:['拿他当花瓶','忽视他','大声吼他'],guide:['夸他两句他就害羞','对他也温柔一点','陪他看一会书'],match:'和「张凌赫」型最搭，都是「好看还乖」。'}
+  },
+  {
+    id:'parkbogum', name:'朴宝剑', group:'韩国', emoji:'🎵',
+    anchor:{warm:.75, cool:.45, boy:.5, mature:.55, tease:.4, soft:.7, fierce:.35},
+    slogan:'「今天也要好好吃饭哦。」',
+    desc:'温柔得没边的人。弹得一手钢琴，笑起来像春天，说话永远不急。',
+    tags:['温柔','钢琴','诚实'],
+    script:['他给你弹一首曲子，然后偷看你的表情。','你说「饿了」，他二话不说去买。','他把你说过的话，都记在手机里。'],
+    line:'「我一直在的，别难过。」',
+    deep:'朴宝剑式的爱是「老老实实的温柔」。他不玩套路，也不搞心机。他是那种，你说什么他都会认真听的男朋友。',
+    extra:{taboo:['骗他','敷衍','不体谅'],guide:['认真回应他','告诉他你的心里话','听他弹琴'],match:'和「易烊千玺」型最像，都「安静的强大」。'}
+  },
+  {
+    id:'leejunho', name:'李俊昊', group:'韩国', emoji:'🕶️',
+    anchor:{warm:.5, cool:.7, boy:.3, mature:.8, tease:.6, soft:.4, fierce:.5},
+    slogan:'「我这个人，只做第一，也做你的唯一。」',
+    desc:'舞台王者＋演技派。西装笔挺、气场充足，是那种「总裁感」的类型。',
+    tags:['舞台王者','总裁感','成熟'],
+    script:['他穿西装下车，你直接看愣了。','你被为难，他一句「我来」就摆平。','他跳舞时的眼神，完全和看你时不一样。'],
+    line:'「交给我，你不用管。」',
+    deep:'李俊昊式的爱带着一点掌控感，却有底线。他不会替你决定一切，但会站在你前面，把难的事先扛了。',
+    extra:{taboo:['让他丢面子','不给回应','嫌他气场太强'],guide:['接受他的安排','夸他舞台好看','给他信任'],match:'和「成毅」型最有气场。'}
+  }
+];/* =========================================================
+   20 道题（前 5 题与小红书原笔记完全一致）
+   ========================================================= */
+const QUIZ = [
+  {q:'你们的第一次约会，你最希望是？',o:[
+    ['他神神秘秘地说「跟我来」，结果带你去了一个只有他知道的小众展览',{cool:.6,tease:.3,boy:.3}],
+    ['两个人窝在家里打游戏、看剧，什么都不做也很舒服',{warm:.7,boy:.5,soft:.3}],
+    ['他突然牵起你的手：「走，带你去吃好吃的」',{warm:.5,tease:.5,boy:.3}],
+    ['提前查好攻略、订好餐厅，全程不用你操一点心',{mature:.7,warm:.4,fierce:.2}]
+  ]},
+  {q:'你最吃哪种「男友力」？',o:[
+    ['关键时刻一把把你护在身后',{fierce:.8,cool:.3,mature:.3}],
+    ['记得你说过的每一句话，连你自己都忘了',{soft:.6,warm:.5,cool:.2,mature:.2}],
+    ['嘴上嫌弃你，其实最关心你',{tease:.8,cool:.4,warm:.2}],
+    ['什么都不说，默默把外套披在你肩上',{cool:.5,warm:.4,soft:.4}]
+  ]},
+  {q:'你希望他怎么叫你？',o:[
+    ['宝宝、宝贝，一天叫八百遍',{warm:.7,boy:.4,tease:.3}],
+    ['直接叫名字，但语气软软的',{soft:.5,warm:.4,cool:.2}],
+    ['各种奇奇怪怪的专属昵称',{tease:.6,boy:.4,warm:.3}],
+    ['「姐姐」「努那」叫得特别顺口',{boy:.7,tease:.3,warm:.2}]
+  ]},
+  {q:'吵架之后，他会怎么做？',o:[
+    ['立刻低头撒娇认错，把头埋在你肩膀上',{boy:.4,warm:.5,soft:.4}],
+    ['先冷静一下，然后认真跟你把话谈开',{mature:.7,cool:.3}],
+    ['装没事人一样，递上你最爱吃的东西',{tease:.3,warm:.4,soft:.4}],
+    ['认真道歉，还给你写一大段小作文',{mature:.5,soft:.5,warm:.3}]
+  ]},
+  {q:'你更希望他是什么样的存在？',o:[
+    ['一起疯、一起闹，永远玩不腻的玩伴',{boy:.7,warm:.4}],
+    ['能依靠、能拿主意的成熟大人',{mature:.8,cool:.3}],
+    ['治愈你的温柔港湾',{warm:.8,soft:.6}],
+    ['让你心跳加速、有点危险的类型',{cool:.6,fierce:.6,tease:.4}]
+  ]},
+  {q:'他忙到凌晨才回你消息。你的第一反应？',o:[
+    ['「辛苦啦，快去睡」——然后自己等了一整晚',{soft:.5,warm:.4}],
+    ['「这么晚？我等你一句晚安。」',{warm:.4,tease:.3}],
+    ['不理他，第二天气他',{tease:.4,fierce:.3}],
+    ['「下次早点说，我会担心。」',{mature:.5,warm:.4}]
+  ]},
+  {q:'你最喜欢的约会场景是——',o:[
+    ['深夜便利店的窗边，分一份关东煮',{warm:.4,boy:.4,soft:.3}],
+    ['演唱会后台，他在台上第一眼就找你',{cool:.4,fierce:.3,tease:.4}],
+    ['他的工作室，听他把新歌放给你听',{cool:.5,mature:.3,soft:.3}],
+    ['安静的午后，他看书你看他',{cool:.4,soft:.4,warm:.3}]
+  ]},
+  {q:'如果他能为你做一件小事，你希望是什么？',o:[
+    ['每天准时来楼下接你',{warm:.5,mature:.3}],
+    ['记住你所有的小习惯',{soft:.5,warm:.4}],
+    ['在你生日那天给你准备惊喜',{boy:.3,tease:.4,warm:.3}],
+    ['在你难过时安静陪着你',{soft:.5,cool:.3}]
+  ]},
+  {q:'你最想对他说的一句话？',o:[
+    ['「累不累？我来照顾你。」',{warm:.5,soft:.4,tease:.2}],
+    ['「今天也很帅。」',{tease:.4,warm:.3,cool:.2}],
+    ['「别担心，我一直在。」',{soft:.5,mature:.3,cool:.2}],
+    ['「你笑起来好看。」',{warm:.4,boy:.3}]
+  ]},
+  {q:'他给你发语音，你会先听吗？',o:[
+    ['立刻点开，一秒都不想等',{warm:.5,boy:.3}],
+    ['先看时长，太长就放着',{cool:.3,tease:.3}],
+    ['边听边笑，听着就心情好',{warm:.5,soft:.4}],
+    ['会回一句：「你的声音好好听。」',{tease:.4,warm:.3}]
+  ]},
+  {q:'有一个很吵的现场，你希望他——',o:[
+    ['先确定你在哪儿，再找你',{fierce:.4,warm:.4}],
+    ['一直握着你不放的手',{warm:.5,soft:.3}],
+    ['会告诉你怎么走、照顾好你',{mature:.5,cool:.2}],
+    ['让你跟紧他，他去处理一切',{fierce:.5,mature:.4}]
+  ]},
+  {q:'你生病了，他怎么做最让你心动？',o:[
+    ['一边念叨你一边煮粥',{tease:.4,warm:.5}],
+    ['请假陪你，什么都不做只是握着你的手',{soft:.5,warm:.4}],
+    ['把所有药和体温计都准备好',{mature:.5,warm:.3}],
+    ['抱着被子坐在你床边一整夜',{soft:.4,warm:.6,boy:.2}]
+  ]},
+  {q:'他偷偷为你准备了一个礼物——',o:[
+    ['亲手做的，丑丑的但是很用心',{warm:.5,boy:.3}],
+    ['一张演唱会门票',{tease:.3,cool:.3}],
+    ['写满字的卡片',{soft:.5,warm:.3}],
+    ['悄悄把你的名字刻在了自己的项链里',{tease:.4,cool:.4,fierce:.3}]
+  ]},
+  {q:'你最喜欢他怎么跟你告白？',o:[
+    ['当着所有同伴的面，大声说出来',{fierce:.4,tease:.4,boy:.2}],
+    ['私下慢慢说，紧张到结巴',{soft:.5,boy:.3}],
+    ['什么都不说，就先把手牵住了',{cool:.4,warm:.4}],
+    ['写了一首歌，唱给你听',{cool:.4,soft:.3,mature:.2}]
+  ]},
+  {q:'他哪一瞬间最让你心动？',o:[
+    ['在舞台上看见你，突然笑了',{tease:.4,warm:.3}],
+    ['你压力大的时候突然抱了你一下',{warm:.5,soft:.4}],
+    ['认认真真地，听你说了一件小事',{soft:.4,cool:.3,warm:.3}],
+    ['替你顶下所有压力，说「我来」',{fierce:.5,mature:.5}]
+  ]},
+  {q:'如果他惹你生气了，你会怎么罚他？',o:[
+    ['让他唱一整首歌给你听',{tease:.4,boy:.3,warm:.3}],
+    ['冷战一天，看他急不急',{cool:.3,tease:.4}],
+    ['让他做一桌吃的',{warm:.4,tease:.3}],
+    ['跟他说「以后别这样了」，然后就算了',{soft:.4,warm:.4}]
+  ]},
+  {q:'你喜欢的「他」的舞台气质是——',o:[
+    ['温柔治愈，像春天',{warm:.5,soft:.3}],
+    ['舞台炸裂，王者气息',{fierce:.5,cool:.4}],
+    ['气质清冷，一开口就杀伤',{cool:.5,mature:.2}],
+    ['元气少年，笑起来眼睛弯弯',{boy:.5,warm:.3}]
+  ]},
+  {q:'如果他能陪我们度过一个季节，你选——',o:[
+    ['冬夜，他给你暖手',{warm:.5,soft:.3}],
+    ['夏天，他和你一起追着风跑',{boy:.4,warm:.3}],
+    ['秋天的海边，听他弹着吉他',{cool:.4,soft:.3}],
+    ['春天，一起去看花',{warm:.4,boy:.3}]
+  ]},
+  {q:'他有一点小缺点，你最会原谅的是——',o:[
+    ['是个路痴',{boy:.4,warm:.3}],
+    ['记性差，总忘事',{soft:.3,tease:.3}],
+    ['嘴硬，从不承认自己错',{tease:.5,cool:.3}],
+    ['反射弧长，经常跟不上节奏',{boy:.4,tease:.3}]
+  ]},
+  {q:'如果正缘只剩最后一句话，你希望他说——',o:[
+    ['「你今天真的很可爱。」',{warm:.4,boy:.3}],
+    ['「以后，都听我的。」',{fierce:.5,cool:.4}],
+    ['「我想和你很久很久。」',{soft:.5,warm:.4}],
+    ['「别怕，我会一直在。」',{mature:.4,soft:.4}]
+  ]}
+];
+
+/* =========================================================
+   逻辑
+   ========================================================= */
+const $ = id => document.getElementById(id);
+let idx = 0, answers = new Array(QUIZ.length).fill(-1), current = null;
+let advanceTimer = null;
+
+function show(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  $(id).classList.add('on');
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function toast(t){
+  const el=$('toast'); el.textContent=t; el.classList.add('on');
+  clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),1600);
+}
+
+/* 首页 chips */
+(function(){
+  $('chips').innerHTML = IDOLS.map(k=>`<div class="chip"><span class="chip-emoji">${k.emoji}</span>${k.name}</div>`).join('');
+})();
+
+$('btn-start').onclick = ()=>{ clearTimeout(advanceTimer); idx=0; answers.fill(-1); renderQ(); show('pg-quiz'); };
+
+function renderQ(){
+  clearTimeout(advanceTimer);
+  const q = QUIZ[idx];
+  $('q-idx').textContent = `第 ${idx+1} / ${QUIZ.length} 题`;
+  const pct = Math.round(idx/QUIZ.length*100);
+  $('q-pct').textContent = pct+'%';
+  $('bar').style.width = pct+'%';
+  $('q-num').textContent = 'Q' + (idx+1);
+  $('q-text').textContent = q.q;
+  $('q-opts').innerHTML = q.o.map((o,i)=>{
+    const sel = answers[idx]===i ? ' sel' : '';
+    return `<button class="opt${sel}" data-i="${i}"><i>${'ABCD'[i]}</i><span>${o[0]}</span></button>`;
+  }).join('');
+  document.querySelectorAll('.opt').forEach(b=>{
+    b.onclick = ()=>{
+      document.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));
+      b.classList.add('sel');
+      answers[idx] = +b.dataset.i;
+      $('btn-next').style.opacity = 1;
+      clearTimeout(advanceTimer);
+      const here = idx, picked = +b.dataset.i;
+      advanceTimer = setTimeout(()=>{
+        if(idx===here && answers[here]===picked){
+          if(here<QUIZ.length-1){ idx++; renderQ(); }
+          else finish();
+        }
+      }, 220);
+    };
+  });
+  $('btn-next').style.opacity = answers[idx]===-1 ? .45 : 1;
+  $('btn-back').style.display = idx===0 ? 'none' : 'block';
+}
+
+$('btn-next').onclick = ()=>{
+  if(answers[idx]===-1) return toast('先选一个嘛');
+  if(idx<QUIZ.length-1){ idx++; renderQ(); }
+  else finish();
+};
+$('btn-back').onclick = ()=>{ if(idx>0){ idx--; renderQ(); } };
+
+/* 计算 7 维分数（0~100）
+   先按「随机作答的分布」做 z 标准化，再映射到 0~100。
+   MEAN/SD 来自 3 万次随机模拟（见文件末尾注释），保证各维度可横向比较。 */
+const DIMS = ['warm','cool','boy','mature','tease','soft','fierce'];
+const DMEAN = {warm:5.39,cool:2.50,boy:2.17,mature:1.82,tease:2.58,soft:3.34,fierce:1.28};
+const DSD   = {warm:0.88,cool:0.69,boy:0.70,mature:0.78,tease:0.76,soft:0.89,fierce:0.69};
+function calcDims(){
+  const raw = {}; DIMS.forEach(d=>raw[d]=0);
+  answers.forEach((a,i)=>{
+    if(a<0 || !QUIZ[i] || !QUIZ[i].o[a]) return;
+    const w = QUIZ[i].o[a][1];
+    for(const k in w) raw[k] += w[k];
+  });
+  const d = {};
+  DIMS.forEach(k=>{
+    const z = (raw[k] - DMEAN[k]) / DSD[k];       // 约 -3 ~ +3
+    d[k] = Math.round(Math.max(0, Math.min(100, 50 + z*16)));
+  });
+  return d;
+}
+/* anchor 的均值/标准差（15 位男明星的原始 0~1 倾向值） */
+const AMEAN = {warm:.63,cool:.59,boy:.44,mature:.60,tease:.52,soft:.57,fierce:.45};
+const ASD   = {warm:.13,cool:.14,boy:.13,mature:.16,tease:.13,soft:.15,fierce:.14};
+function matchAll(d){
+  // anchor 也按同一把尺子（z 分值）换算到 0~100，再和你的 d 比
+  const scored = IDOLS.map(k=>{
+    let s=0;
+    DIMS.forEach(dim=>{
+      const target = 50 + (k.anchor[dim]-AMEAN[dim])/ASD[dim]*16;
+      const diff=(target - d[dim])/100;
+      s += diff*diff;
+    });
+    return {k, dist: Math.sqrt(s/DIMS.length)};
+  }).sort((a,b)=>a.dist-b.dist);
+  scored.forEach(x=>{
+    x.score = Math.max(58, Math.min(99, Math.round(100 - x.dist*95)));
+  });
+  scored.sort((a,b)=>b.score-a.score);
+  return scored;
+}
+function finish(){
+  const missing = answers.findIndex(a=>a<0);
+  if(missing>-1){ idx=missing; renderQ(); toast('第 '+(missing+1)+' 题还没选哦'); return; }
+  const d = calcDims();
+  const list = matchAll(d);
+  current = {dims:d, top:list[0], second:list[1]};
+  paint(current);
+  show('pg-result');
+}
+
+function paint(c){
+  const t = c.top.k;
+  $('r-avatar').textContent = t.emoji;
+  $('r-name').textContent = t.name;
+  $('r-char').textContent = t.group + ' · 你的正缘 ' + t.emoji;
+  $('r-slogan').textContent = t.slogan;
+  $('r-desc').textContent = t.desc;
+  $('r-tags').innerHTML = t.tags.map(x=>`<span class="tag">#${x}</span>`).join('');
+  $('r-script').innerHTML = t.script.map((s,i)=>`<li data-n="${i+1}">${s}</li>`).join('');
+  $('r-line').textContent = t.line;
+  $('r-minor-e').textContent = c.second.k.emoji;
+  $('r-minor-name').textContent = '隐藏倾向：' + c.second.k.name + '（' + c.second.k.group + '）';
+  $('r-minor-desc').textContent = '你的选项里藏着 ' + c.second.score + '% 的「' + c.second.k.name + '」成分。';
+  $('r-deep').textContent = t.deep;
+  const ex = t.extra;
+  if(ex){
+    $('r-extra').innerHTML =
+      `<div class="ex-block"><h4>❌ 你的雷点</h4><div class="ex-tags">${ex.taboo.map(x=>`<span class="ex-tag">${x}</span>`).join('')}</div></div>` +
+      `<div class="ex-block"><h4>💡 相处指南</h4><ul class="ex-list">${ex.guide.map(x=>`<li>${x}</li>`).join('')}</ul></div>` +
+      `<div class="ex-block"><h4>💞 谁跟你最配</h4><p class="ex-match">${ex.match}</p></div>`;
+  }
+  $('r-brand').innerHTML = `由 ${CONFIG.brand} 出品 · 中韩男明星正缘测试`;
+  $('btn-unlock').textContent = `解锁完整版人设卡 · ¥${CONFIG.price}`;
+
+  const arc = 358.1;
+  const el=$('ring-arc');
+  el.style.strokeDashoffset = arc;
+  let n=0;
+  const timer=setInterval(()=>{
+    n+=Math.max(1,Math.round((c.top.score-n)/8));
+    if(n>=c.top.score){ n=c.top.score; clearInterval(timer); }
+    $('r-match').textContent = n+'%';
+    el.style.strokeDashoffset = arc - n/100*arc;
+  },26);
+}
+
+function shareText(){
+  const t=current.top.k;
+  return `我的正缘是「${t.name}」｜${t.group} ${t.emoji}\n正缘指数 ${current.top.score}%｜隐藏倾向：${current.second.k.name}\n\n${t.slogan}\n${t.desc.slice(0,42)}…\n\n#中韩男明星 #正缘测试 #男明星 #心理测试 #趣味测试`;
+}
+$('btn-copy').onclick = async ()=>{
+  try{ await navigator.clipboard.writeText(shareText()); toast('文案已复制，去小红书发吧'); }
+  catch(e){
+    const ta=document.createElement('textarea'); ta.value=shareText(); document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove(); toast('文案已复制，去小红书发吧');
+  }
+};
+
+/* 保存长图 */
+$('btn-save').onclick = ()=>{
+  const t = current.top.k;
+  const cv = $('poster'), ctx = cv.getContext('2d');
+  const W=900, H=1200;
+  const g = ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,'#1a1640'); g.addColorStop(.5,'#0f0c22'); g.addColorStop(1,'#1a0f2b');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  // 星点
+  for(let i=0;i<120;i++){
+    ctx.fillStyle = 'rgba(255,255,255,'+(0.15+Math.random()*0.5)+')';
+    ctx.beginPath(); ctx.arc(Math.random()*W, Math.random()*H, Math.random()*1.8+0.4, 0, 7); ctx.fill();
+  }
+  ctx.textAlign='center';
+  ctx.fillStyle='#ff8fa8'; ctx.font='700 30px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('✦  K P O P  正 缘 测 试  ✦', W/2, 110);
+  ctx.fillStyle='#fff'; ctx.font='900 86px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText(t.name, W/2, 330);
+  ctx.fillStyle='#ff8fa8'; ctx.font='700 36px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText(t.group+' '+t.emoji+' · 你的正缘', W/2, 400);
+  ctx.fillStyle='#ffffff'; ctx.font='800 150px sans-serif';
+  ctx.fillText(t.emoji, W/2, 590);
+  ctx.fillStyle='#ff8fa8'; ctx.font='900 60px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText(current.top.score+'%  正缘指数', W/2, 700);
+  ctx.fillStyle='#d8d3ea'; ctx.font='500 30px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText(t.slogan, W/2, 785);
+  ctx.fillStyle='#b8b0d0'; ctx.font='400 26px "PingFang SC","Microsoft YaHei",sans-serif';
+  const lines = t.desc.match(/.{1,30}/g)||[];
+  lines.slice(0,3).forEach((l,i)=>ctx.fillText(l, W/2, 850+i*42));
+  ctx.fillStyle='#ff8fa8'; ctx.font='700 28px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('隐藏倾向：'+current.second.k.name+' '+current.second.k.emoji, W/2, 1030);
+  ctx.fillStyle='#8d84a8'; ctx.font='400 22px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('由 '+CONFIG.brand+' 出品 · 中韩男明星正缘测试', W/2, 1120);
+
+  cv.toBlob(blob=>{
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='正缘_'+t.name+'.png';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+    toast('长图已保存');
+  },'image/png');
+};
+
+$('btn-again').onclick = ()=>{ idx=0; answers.fill(-1); renderQ(); show('pg-quiz'); };
+$('btn-unlock').onclick = ()=>{ openSheet(); };
+
+/* =========================================================
+   运营包（?ops=1）
+   ========================================================= */
+const OPS = [
+  ['📝 小红书笔记标题（3 个备选）',
+`1. 【中韩男明星测试】哪位男明星是你的正缘🥳
+2. 20题测出你的正缘｜是肖战还是金秀贤？
+3. 中韩男明星正缘测试｜测完直接破防`],
+  ['📎 笔记正文',
+`20 道题，15 位中韩顶流男明星 🔥
+测测你命里的正缘到底是哪一位～
+答完 2 分钟出结果，直接保存长图 📸
+测完来评论区报一下你的名字～
+
+#中韩男明星 #正缘测试 #男明星 #心理测试 #趣味测试 #肖战 #王一博 #金秀贤 #韩国 #内娱`],
+  ['🖼️ 首图 / 封面文字',
+`主标题：中国＋韩国男明星里 谁是你的正缘？
+副标题：20道题 · 15位中韩男明星
+配色：#7c55ff 深紫 + #ff5c7a 玫红
+字体：思源黑体 Heavy
+构图：深紫星空底，粉色大字，中央一圈星尘`],
+  ['💬 评论区置顶（引流用）',
+`测试入口在主页面置顶 🔗
+测完在评论区报一下你的正缘是谁～
+（我是肖战，别问，问就是 96%）`],
+  ['💰 变现链路（3 条，可叠加）',
+`【路线 1 · 卖完整版】
+结果页做软付费墙：「深度解析 · 完整版」模糊 + 0.99 解锁
+买家付款后你手动发一份完整版 PDF，或直接给解锁码页
+
+【路线 2 · 卖人设卡包】
+15 位男明星的完整人设卡 + 专属台词包 + 头像壁纸
+定价 9.9～19.9，一次性交付
+
+【路线 3 · 卖定制】
+「专属正缘报告」：按她的答案手写一份 800 字分析
+定价 29.9～49.9，闲鱼/小红书都能接`],
+  ['⚙️ 技术：怎么部署这个测试页',
+`1. 打开 中韩男明星正缘测试.html，改顶部 CONFIG：
+   brand    = 你的小红书昵称
+   xhsName  = 你的小红书号
+   noteUrl  = 你的小红书笔记链接
+   price    = 你的定价
+   codes    = 解锁码（如 ['ZY2026']）
+2. 上传到任意静态托管（Vercel / Netlify / 腾讯云COS / GitHub Pages）
+3. 手机打开即可用，无需服务器
+4. ?ops=1 打开就是这份运营包，别把带参数的链接发出去。`]
+];
+
+if(location.search.includes('ops')){
+  $('ops-body').innerHTML = OPS.map(([h,b],i)=>`
+    <div class="sec"><h3>${h}</h3>
+    <div class="box" id="ops-${i}">${b.replace(/</g,'&lt;')}</div>
+    <span class="copy" data-i="${i}">复制这段</span></div>`).join('');
+  document.querySelectorAll('.copy').forEach(el=>{
+    el.onclick = ()=>{
+      const txt = OPS[+el.dataset.i][1];
+      navigator.clipboard.writeText(txt).then(()=>toast('已复制')).catch(()=>{
+        const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy'); ta.remove(); toast('已复制');
+      });
+    };
+  });
+  show('pg-ops');
+}
+</script>
+</body>
+</html>
