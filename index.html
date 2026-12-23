@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -355,12 +355,12 @@ canvas#poster{display:none}
 const CONFIG = {
   brand: '@闲来无事测几个',          // 你的小红书昵称（显示用）
   xhsName: '闲来无事测几个',          // 你的小红书号/昵称（搜索用，不要带 @）
-  noteUrl: 'https://xhslink.com/o/84J9XmSX77x', // 你的小红书笔记链接
+  noteUrl: 'https://xhslink.com/o/84J9XmSX77x', // 你的小红书笔记链接（笔记下面挂了「个人售卖」卡片）
   price: '0.99',
   codes: ['ZY2026']                  // 解锁码
 };
 
-/* 下单弹层 */
+/* 下单弹层：点「解锁」时打开。CONFIG.noteUrl 还没填时会提示去填 */
 function openSheet(){
   if(!CONFIG.noteUrl || CONFIG.noteUrl.includes('你的')){
     toast('还没设置笔记链接：把 CONFIG.noteUrl 改成你的小红书笔记链接');
